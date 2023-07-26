@@ -1,0 +1,1 @@
+This work is funded by the Federal Ministry of Education and Research of Germany as part of the project [Fair Enough?](https://iug.htw-berlin.de/projekte/fair-enough/) (project nr: 16DHB4002) at the University of Applied Sciences (HTW) Berlin.
