@@ -12,7 +12,7 @@ results and providing these data sets as downloads. By enabling fairer LA models
 we hope to reach more learners and maximize the potential benefits of these models.
 
 # Documentation
-- [Moodle Learning Analytics](moodle_learning_analytics): What is Moodle Learning Analytics and where can I find more information?
+- [Moodle Learning Analytics](Moodle-Learning-Analytics): What is Moodle Learning Analytics and where can I find more information?
 - [Quick Start](quick_start): How do I conduct an audit of a Moodle Learning Analytics model using LaLA?
 - [Evidence](evidence): What evidence can I retrieve through this plugin and what is it supposed to look like?
 - [Privacy](privacy): What measures have been taken to anonymize data and protect students' privacy?
