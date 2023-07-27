@@ -9,7 +9,7 @@ To use LaLA to conduct an audit, you can follow these auditing steps, which are 
 4. Download the evidence and proceed with your audit.
 
 ### Prerequisites
-- Set up or have admin access to a Moodle server. You could, for example, use [this Docker configuration](https://github.com/moodlehq/moodle-docker) to quickly set up a local Moodle server.
+- Set up or have admin or auditor access to a Moodle server. You could, for example, use [this Docker configuration](https://github.com/moodlehq/moodle-docker) to quickly set up a local Moodle server.
 - Install LaLA as described in the [README](https://github.com/LiFaytheGoblin/moodle-tool_laaudit#lala-lets-audit-learning-analytics).
 - Have a Learning Analytics model configured. Per default, Moodle already contains a model configuration for a [dropout prediction model](https://docs.moodle.org/402/en/Students_at_risk_of_dropping_out). You can also [configure additional models](https://docs.moodle.org/402/en/Using_analytics).
 - Have some data in your Moodle database that can be used for auditing. 
