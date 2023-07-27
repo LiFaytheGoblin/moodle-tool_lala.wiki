@@ -7,6 +7,5 @@ Learning Analytics is "the measurement, collection, analysis and reporting of da
 
 ***
 
-<sup name="footnote1">1. Siemens, G. (2011) Learning and Academic Analytics. Available at: https://web.archive.org/web/20110810005338/https://learninganalytics.net/?p=131. [↩](#text1)</sup>
-
+<sup name="footnote1">1. Siemens, G. (2011) Learning and Academic Analytics. Available at: https://web.archive.org/web/20110810005338/https://learninganalytics.net/?p=131. [↩](#text1)</sup>  
 <sup name="footnote2">2. Monllaó Olivé, D., Huynh, D. Q., Reynolds, M., Dougiamas, M., & Wiese, D. (2018). A supervised learning framework for learning management systems. Proceedings of the First International Conference on Data Science, E-Learning and Information Systems, 1–8. https://doi.org/10.1145/3279996.3280014. [↩](#text2)</sup>
