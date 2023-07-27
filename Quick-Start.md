@@ -21,7 +21,9 @@ To use LaLA to conduct an audit, you can follow these auditing steps, which are 
 🛠️ In the next version of LaLA, anonymized audit datasets will be provided, and auditors will be able to use their own dataset for the audit.
 
 ### The plugin page
-LaLA is an admin tool that concerns Learning Analytics. You find the link to the plugin page in the admin settings, under Analytics. If you have only the auditor role, you find the link on the front page. Or simply append the following path to your base URL: `/admin/tool/laaudit/`.
+LaLA is an admin tool that concerns Learning Analytics. You find the link to the plugin page in the admin settings, under Analytics. If you have only the auditor role, you find the link on the front page. 
+
+💡 You can also reach the plugin page by ppending the following path to your base URL: `/admin/tool/laaudit/`.
 
 The plugin page lists all model configurations provided by the Learning Analytics system, including those configurations that have been deleted or overwritten since the installation and first access to the plugin page.
 
