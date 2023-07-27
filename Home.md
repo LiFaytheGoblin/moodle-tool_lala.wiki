@@ -11,7 +11,7 @@ that allows developers and administrators to train and test an LA model configur
 results and providing these data sets as downloads. By enabling fairer LA models and increasing trust in their predictions, 
 we hope to reach more learners and maximize the potential benefits of these models.
 
-# Documentation
+## Documentation
 - [Moodle Learning Analytics](Moodle-Learning-Analytics): What is Moodle Learning Analytics and where can I find more information?
 - [Quick Start](Quick-Start): How do I conduct an audit of a Moodle Learning Analytics model using LaLA?
 - [Evidence](Evidence): What evidence can I retrieve through this plugin and what is it supposed to look like?
