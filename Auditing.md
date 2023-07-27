@@ -24,4 +24,4 @@ With LaLA, you can train Moodle Learning Analytics models, have them create pred
 
 <sup name="footnote1">1. Fernsel, L. and Simbeck, K. (2023). Assessing the Auditability of Learning Analytics Systems: A Framework and Case Study. Forthcoming. [↩](#text1)</sup>  
 <sup name="footnote2">2. Simbeck, K. (2023). They shall be fair, transparent, and robust: Auditing learning analytics systems. AI and Ethics. https://doi.org/10.1007/s43681-023-00292-7 [↩](#text2)</sup>  
-<sup name="footnote3"> 3. Gardner, J., Brooks, C., & Baker, R. (2019). Evaluating the Fairness of Predictive Student Models Through Slicing Analysis. Proceedings of the 9th International Conference on Learning Analytics & Knowledge, 225–234. https://doi.org/10.1145/3303772.3303791 [↩](#text3)</sup>  
+<sup name="footnote3"> 3. Gardner, J., Brooks, C., & Baker, R. (2019). Evaluating the Fairness of Predictive Student Models Through Slicing Analysis. Proceedings of the 9th International Conference on Learning Analytics & Knowledge, 225–234. https://doi.org/10.1145/3303772.3303791.  [↩](#text3)</sup>  
