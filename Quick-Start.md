@@ -38,4 +38,4 @@ After a model version has been created, LaLA provides the collected [evidence](E
 ***
 
 <sup name="footnote1">1. Moodle (2023) Students at risk of dropping out. Available at: https://docs.moodle.org/402/en/Students_at_risk_of_dropping_out. [↩](#text1)</sup>  
-<sup name="footnote2">2. Moodle (2021) Analytics FAQ. Available at: https://docs.moodle.org/402/en/Analytics_FAQ [↩](#text2)</sup>
+<sup name="footnote2">2. Moodle (2021) Analytics FAQ. Available at: https://docs.moodle.org/402/en/Analytics_FAQ. [↩](#text2)</sup>
