@@ -1,7 +1,7 @@
 An audit of an AI-integrating system is a method to check different aspects of the system's utility, validity and compliance to ethical values<sup name="text1">[1](#footnote1)</sup>. 
 
 ## How to conduct an audit?
-An audit of an AI-integrating system starts with the formulation of "auditing criteria" or "claims"<sup name="text1">[1](#footnote1)</sup>. Claims can concern the utility, validity, and ethical values that a system is expected to comply with<sup name="text1">[1](#footnote1)</sup>. For Learning Analytics systems, these could be based on [Prinsloo and Slade's six principles for ethical Learning Analytics](https://doi.org/10.1177/0002764213479366)<sup name="text2">[2](#footnote2)</sup>, e.g.:
+An audit of an AI-integrating system starts with the formulation of "auditing criteria" or "claims"<sup name="text1">[1](#footnote1)</sup>. Claims can concern the utility, validity, and ethical values that a system is expected to comply with<sup name="text1">[1](#footnote1)</sup>. For Learning Analytics systems, these could be based on [Prinsloo and Slade's six principles for ethical Learning Analytics](https://doi.org/10.1177/0002764213479366), e.g.<sup name="text2">[2](#footnote2)</sup>:
 1. Implications "from system results are understandable to learners".
 2. It is made clear "which dimensions of student success cannot be measured".
 3. System results are "fair and unbiased with regard to minority groups".
