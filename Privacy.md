@@ -7,4 +7,4 @@
 * Data from tables that reference user-related tables (tables that have a column ending in `userid`) is only stored if at least three distinct entities are referenced.
 * The rows of the dataset and related data evidence are shuffled so that the order does not hint at the identity.
 
-🛠️ In order to more reliably determine columns that contain identifying information while losing less potentially valuable and actually harmless information, a future version of LaLA will feature more sophisticated anonymization algorithms such as [l-diversity](https://en.wikipedia.org/wiki/L-diversity).
+🛠️ In order to more reliably determine columns that contain identifying information while losing less potentially valuable and actually harmless information, a future version of LaLA will feature more sophisticated anonymization algorithms such as [ℓ-diversity](https://en.wikipedia.org/wiki/L-diversity).
