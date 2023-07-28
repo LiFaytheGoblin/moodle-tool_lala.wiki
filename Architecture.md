@@ -1,7 +1,8 @@
 "Let's audit Learning Analytics" (LaLA) consists mainly of the following classes: 
 ![laaudit classes](https://github.com/LiFaytheGoblin/moodle-tool_laaudit/assets/5471273/e7b3c119-a7e0-43c1-a508-045121d4a8de)
 
-Additionally, LaLA defines the following features:
+## Other components
+Additionally, the following features are implemented and can be found in LaLA's source code:
 - Mustache [templates](https://moodledev.io/docs/guides/templates) (in the `templates` folder) and output [renderers](https://moodledev.io/docs/guides/templates#rendering-in-php) (in the `output` folder).
 - A plugin page (`index.php`) that sets some page properties and loads the root renderer. All available model configurations, versions and evidence are available on this page.
 - The addition of the link to the plugin page to the admin menu under `analytics` (in `settings.php`) and for auditors on the front page (in `lib.php`).
