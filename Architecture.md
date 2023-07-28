@@ -22,4 +22,5 @@ Additionally, the following features are implemented and can be found in LaLA's 
 - An [event](https://docs.moodle.org/dev/Events_API) `model_version_created` (in the `event` folder) that logs who created a new version of which model configuration.
 - Three new capabilities `tool/laaudit:viewpagecontent`, `tool/laaudit:downloadevidence` and `tool/laaudit:createmodelversion`, as well as a new role `auditor` (See [Security](Security)) (in `/db/`).
 - The capability to serve files (in `lib.php`).
+- [Translatable strings](https://docs.moodle.org/402/en/Translating_plugins) (in `/lang/en/`).
 - Development branches of the plugin on GitHub additionally contain a `test` directory for [PHPUnit tests](https://moodledev.io/general/development/tools/phpunit). This folder is removed in release branches.
