@@ -11,7 +11,6 @@ To use LaLA to conduct an audit, you can follow these auditing steps, which are 
 ### Prerequisites
 - Set up or have admin access to a Moodle server. You could, for example, use [this Docker configuration](https://github.com/moodlehq/moodle-docker) to quickly set up a local Moodle server.
 - Install LaLA as described in the [README](https://github.com/LiFaytheGoblin/moodle-tool_laaudit#lala-lets-audit-learning-analytics).  
-  💡 LaLA installs a new role to the Moodle server: The role auf "auditor". As an admin, you can assign other users of the server to this role, to allow them to audit Learning Analytics models, while not receiving any additional privileges that teachers or admins might have. This way, LaLA enables third party audits of a Moodle Learning Analytics system. 
 - Have a Learning Analytics model configured. Per default, Moodle already contains a model configuration for a [dropout prediction model](https://docs.moodle.org/402/en/Students_at_risk_of_dropping_out). You can also [configure additional models](https://docs.moodle.org/402/en/Using_analytics).
 - Have some data in your Moodle database that can be used for auditing.  
   💡 In order to provide technical anonymization and splitting of data into training and testing data, LaLA requires at least three sample entities, e.g. user enrolments in a course. LaLA does not make any assumptions about the meaningfulness and validity of the data. Therefore, which data and how much you need additionally depends on the model you want to audit and the claims you want to verify. For example, for the student dropout prediction model, you need a finished course that has several sections and a start and end date, with these dates being less than a year apart<sup name="text1">[1](#footnote1)</sup>. Additionally, students need to be enrolled in that course, with the enrollment start and end date being set and approximately matching those of the course, and not being further than a year apart<sup name="text1">[1](#footnote1)</sup>. Between the start and the end of a course, there needs to be student activity registered as events in the log store<sup name="text2">[2](#footnote2)</sup>. The amount of events required is at least 10 times the number of students<sup name="text2">[2](#footnote2)</sup>. You could obtain this kind of data by [exporting a backup](https://docs.moodle.org/402/en/Course_backup) of a suitable finished course (including student activity) from a Moodle server in production, and [importing](https://docs.moodle.org/402/en/Course_restore) it on your development server.   
@@ -19,7 +18,11 @@ To use LaLA to conduct an audit, you can follow these auditing steps, which are 
   🛠️ In the next version of LaLA, anonymized audit datasets will be provided, and auditors will be able to use their own dataset for the audit more easily.
 
 ### The plugin page
-LaLA is an admin tool that concerns Learning Analytics. You find the link to the plugin page in the admin settings, under Analytics. If you have only the auditor role, you find the link on the front page. 
+LaLA is an admin tool that concerns Learning Analytics. You find the link to the plugin page in the admin settings, under Analytics. 
+
+💡 LaLA installs a new role to the Moodle server: The role auf "auditor". As an admin, you can assign other users of the server to this role, to allow them to audit Learning Analytics models, while not receiving any additional privileges that teachers or admins might have. This way, LaLA enables third party audits of a Moodle Learning Analytics system. 
+
+If you have only the "auditor" role, you find the link on the front page. 
 
 💡 You can also reach the plugin page by appending the following path to your base URL: `/admin/tool/laaudit/`.
 
@@ -29,6 +32,8 @@ The plugin page lists all model configurations provided by the Learning Analytic
 A model configuration itself is just that - the configuration. It is not a trained model and can not make any predictions. Creating a new model version of the configuration with LaLA automates all steps needed to gather the necessary evidence: Gathering data from the Moodle server, calculating ground truth ("targets") and features ("indicators"), creating a training and test split, training a model, getting predictions for the test split and collecting data related to the training and testing data (e.g. user data).
 
 To create a new model version, hit "create new version" on the model configuration you want to audit. Creating the version might take some time. Wait until the creation is finished.
+
+💡 When the model version creation finishes, the version creation is logged as an event in the log store used by your Moodle instance.
 
 ### Download the evidence
 After a model version has been created, LaLA provides the collected [evidence](Evidence) for download. Download what you need. You can now use the evidence in your audit, for example by analyzing the evidence in a Jupyter notebook. 
