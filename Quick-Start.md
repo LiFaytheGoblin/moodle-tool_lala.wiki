@@ -1,4 +1,4 @@
-This Quick-Start Guide will show you how to conduct your own audit of one of Moodle's AI-based Learning Analytics models using the plugin "Let's audit Learning Analytics" (LaLA). 
+This Quick-Start Guide will show you how to conduct your own audit of one of Moodle's AI-based Learning Analytics models using the plugin "Let(')s audit Learning Analytics" (LaLA). 
 
 ⚠️ LaLA is still in the beta phase. It is not recommended to run the plugin on production servers, since collecting the evidence while creating a model version could temporarily lead to heavy load on the servers, impacting the experience for other users.
 
