@@ -9,7 +9,7 @@ These components, their relationships, and how they interact with the Moodle Lea
 The original Moodle model (see the [Moodle LA API diagram](https://moodledev.io/docs/apis/subsystems/analytics#api-classes-diagram)) is re-interpreted by LaLA in two parts: The [model configuration](#model-configuration) (class `model_configuration`) and the [model versions](#model-version) that can be produced with this configuration (class `model_version`). 
 
 #### Model configuration
-Upon first access to the plugin page, for each existing Moodle model a LaLA model configuration is automatically created and stored in the database. 
+Upon first access to the plugin page, for each existing Moodle model a LaLA model configuration is automatically created and stored in the database. The logic of creating model configurations is currently handled by the `model_configurations` class.
 
 ⚠️ LaLA ignores [static models](https://moodledev.io/docs/apis/subsystems/analytics#static-models) that do not use machine learning.
 
@@ -38,21 +38,17 @@ Upon finishing the model version, an [event](https://docs.moodle.org/dev/Events_
 #### Immutability
 The model configuration is immutable, and so is the model version once it is trained. If a Moodle model is updated, a new model configuration is added with properties copied from the updated Moodle model. If a Moodle model is deleted, the model configuration continues to exist. Model versions are not affected by Moodle model updates or deletions. This is to ensure reproducible and trustworthy audits.
 
-#### Helper class
-The logic of creating model configurations is currently handled by the `model_configurations` class.
-
 ### Evidence
 
-### Anonymization components
+### Privacy components
 
-### Helpers
+### Security components
+Three new capabilities `tool/laaudit:viewpagecontent`, `tool/laaudit:downloadevidence` and `tool/laaudit:createmodelversion`, as well as a new role `auditor` (See [Security](Security)) are added in the `db` folder. The capability to serve files is defined in `lib.php`.
 
 ## Other components
 Additionally, the following features are implemented and can be found in LaLA's source code:
 - Mustache [templates](https://moodledev.io/docs/guides/templates) (in the `templates` folder) and output [renderers](https://moodledev.io/docs/guides/templates#rendering-in-php) (in the `output` folder).
 - A plugin page (`index.php`) that sets some page properties and loads the root renderer. All available model configurations, versions and evidence are available on this page.
 - The addition of the link to the plugin page to the admin menu under `analytics` (in `settings.php`) and for auditors on the front page (in `lib.php`).
-- Three new capabilities `tool/laaudit:viewpagecontent`, `tool/laaudit:downloadevidence` and `tool/laaudit:createmodelversion`, as well as a new role `auditor` (See [Security](Security)) (in `/db/`).
-- The capability to serve files (in `lib.php`).
 - [Translatable strings](https://docs.moodle.org/402/en/Translating_plugins) (in `/lang/en/`).
 - Development branches of the plugin on GitHub additionally contain a `test` directory for [PHPUnit tests](https://moodledev.io/general/development/tools/phpunit). This folder is removed in release branches.
