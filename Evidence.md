@@ -1,4 +1,4 @@
-"Let's audit Learning Analytics" (LaLA) will try to collect the different types of evidence when creating a new model version for a model configuration. The evidence will be presented to auditors together with the start and end time of the evidence collection. 
+"Let(')s audit Learning Analytics" (LaLA) will try to collect the different types of evidence when creating a new model version for a model configuration. The evidence will be presented to auditors together with the start and end time of the evidence collection. 
 
 <img src="https://github.com/LiFaytheGoblin/moodle-tool_laaudit/assets/5471273/0e33434a-6a68-4746-8fd1-3cc0d60a7706" alt="Evidence displayed by the plugin" width="600"/>
 
