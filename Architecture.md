@@ -40,7 +40,22 @@ Upon finishing the model version, an [event](https://docs.moodle.org/dev/Events_
 The model configuration is immutable, and so is the model version once it is trained. If a Moodle model is updated, a new model configuration is added with properties copied from the updated Moodle model. If a Moodle model is deleted, the model configuration continues to exist. Model versions are not affected by Moodle model updates or deletions. This is to ensure reproducible and trustworthy audits.
 
 ### Evidence
-As described previously, [model versions](#model-version) follow a process where after each step, one or multiple peaces of evidence are stored. LaLA currently implements six two types of [evidence](Evidence) (`dataset` and  `model`), with four sub-classes of `dataset` (`training_dataset`, `test_dataset`, `predictions_dataset`, and `related_data`) and two anonymized variations of evidence (`dataset_anonymized` and `related_data_anonymized`). The evidence collection (`collect(array $options)`) and the validation of the `$options` array is implemented differently for almost each type of evidence. Storing (`store()`) is implemented in the abstract class `evidence` and stores the collected evidence on the server. The `store()` method first serializes the collected data into a string and then creates a file from the string at the location `/evidence/modelversion<VERSIONID>-evidence<EVIDENCENAME><EVIDENCEID>.<FILETYPE>`. The location differs for related data. Here, `-TABLENAME` is inserted after the original file name and before the `.`, so that we know what kind of related data this file contains (e.g. `user`, `course`). How the evidence's raw data is serialized is implemented by both direct children of `evidence`, as well as by `related_data`.
+As described previously, [model versions](#model-version) follow a process where after each step, one or multiple peaces of evidence are stored. LaLA currently implements six two types of [evidence](Evidence) (`dataset` and  `model`), with four sub-classes of `dataset` (`training_dataset`, `test_dataset`, `predictions_dataset`, and `related_data`) and two anonymized variations of evidence (`dataset_anonymized` and `related_data_anonymized`). 
+
+Storing (`store()`) is implemented in the abstract class `evidence` and stores the collected evidence on the server. The `store()` method first serializes the collected data into a string and then creates a file from the string at the location `/evidence/modelversion<VERSIONID>-evidence<EVIDENCENAME><EVIDENCEID>.<FILETYPE>`. The location differs for related data. Here, `-TABLENAME` is inserted after the original file name and before the `.`, so that we know what kind of related data this file contains (e.g. `user`, `course`). How the evidence's raw data is serialized is implemented by both direct children of `evidence`, as well as by `related_data`.
+
+The evidence collection (`collect(array $options)`) and the validation of the `$options` array are implemented differently for almost each type of evidence. See the following sections.
+
+#### Dataset
+The dataset requires $options to contain an array of context IDs (can be empty) (`contexts`), an `analyser` (type `core_analytics\local\analyser\base`) and the id of the original Moodle model (`modelid`). 
+
+#### Training dataset
+
+#### Test dataset
+
+#### Predictions dataset
+
+#### Related data
 
 ### Privacy components
 
