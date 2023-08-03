@@ -1,13 +1,28 @@
 ## Main components
-"Let's audit Learning Analytics" (LaLA) consists mainly of the following classes: 
+"Let(')s audit Learning Analytics" (LaLA) consists mainly of the following classes: 
 [![laaudit classes](https://github.com/LiFaytheGoblin/moodle-tool_laaudit/assets/5471273/e7b3c119-a7e0-43c1-a508-045121d4a8de)](https://github.com/LiFaytheGoblin/moodle-tool_laaudit/assets/5471273/e7b3c119-a7e0-43c1-a508-045121d4a8de)
 _LaLA class diagram exported from PHPStorm_
 
-These components, their relationships and how they interact with the Moodle Learning Analytics system are described in the following.
+These components, their relationships, and how they interact with the Moodle Learning Analytics (LA) system are described in the following.
 
-### Model configurations
+### Model configurations and versions
+The original Moodle model (see the [Moodle LA API diagram](https://moodledev.io/docs/apis/subsystems/analytics#api-classes-diagram)) is re-interpreted by LaLA in two parts: The model configuration (class `model_configuration`) and the model versions that can be produced with this configuration (class `model_version`). 
 
-### Model version
+Upon first access to the plugin page, for each existing Moodle model a LaLA model configuration is automatically created and stored in the database. 
+
+⚠️ LaLA ignores static models that do not use machine learning.
+
+The model configuration saves a loose reference to the Moodle model and copies its properties and settings: [target](https://moodledev.io/docs/apis/subsystems/analytics#target), [predictions processor](https://moodledev.io/docs/apis/subsystems/analytics#machine-learning-backends), [analysis interval type](https://moodledev.io/docs/apis/subsystems/analytics#analysis-intervals) and [indicators](https://moodledev.io/docs/apis/subsystems/analytics#indicator). The currently set context ids that limit the scope of the Moodle model are stored as the default context ids in the model configuration.
+
+🛠️ In a future version of LaLA, one will be able to set the scope by context id for a model version when creating it. This is to help selecting which data from the Moodle instance to use as training and testing data.
+
+🛠️ LaLA will currently always train a Linear Regression model, no matter which predictions processor is configured to be used. In a future version, LaLA will be able to used different predictions processors.
+
+The `model version` is one possible model that is created from a `model configuration`. One can create multiple model versions of the same configuration and each time, the model will be a bit different, due to the random selection of training data from the overall data and the nature of machine learning. 
+
+The model configuration is immutable, and so is the model version once it is trained. If a Moodle model is updated, a new model configuration is added with properties copied from the updated Moodle model. If a Moodle model is deleted, the model configuration continues to exist. Model versions are not affected by Moodle model updates or deletions. This is to enable reproducibility and trustworthyness of audits. 
+
+The logic of creating model configurations is handled by the `model_configurations` class.
 
 ### Evidence
 
