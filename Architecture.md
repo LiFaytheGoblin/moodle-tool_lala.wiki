@@ -31,6 +31,8 @@ The model version creation follows the following steps, after each of which the 
 4. Fourth, `predict()` triggers the generation of predictions of the trained Logistic Regression model for the test dataset.
 5. The final step is the collection of data related to the dataset gathered in step #1 using the method `gather_related_data(bool $anonymous = true)`. First is analyzed which tables relate to the main table, recursively (see a more detailed [explanation](Evidence#related_data)). Then for each of these tables the relevant data is collected. If necessary, ID-maps are created for each table and each table is [anonymized](Privacy).
 
+The model version creation is triggered through the [secured](Security) endpoint `/admin/tool/laaudit/modelversion.php?configid=<configid>`. After accessing the endpoint, one is redirected to the new version on the index page.
+
 #### Immutability
 The model configuration is immutable, and so is the model version once it is trained. If a Moodle model is updated, a new model configuration is added with properties copied from the updated Moodle model. If a Moodle model is deleted, the model configuration continues to exist. Model versions are not affected by Moodle model updates or deletions. This is to ensure reproducible and trustworthy audits.
 
@@ -48,7 +50,7 @@ Additionally, the following features are implemented and can be found in LaLA's 
 - Mustache [templates](https://moodledev.io/docs/guides/templates) (in the `templates` folder) and output [renderers](https://moodledev.io/docs/guides/templates#rendering-in-php) (in the `output` folder).
 - A plugin page (`index.php`) that sets some page properties and loads the root renderer. All available model configurations, versions and evidence are available on this page.
 - The addition of the link to the plugin page to the admin menu under `analytics` (in `settings.php`) and for auditors on the front page (in `lib.php`).
-- An endpoint `/admin/tool/laaudit/modelversion.php?configid=<configid>` for creating a new version of a model configuration. After accessing the endpoint, one is redirected to the new version on the index page.
+- 
 - An [event](https://docs.moodle.org/dev/Events_API) `model_version_created` (in the `event` folder) that logs who created a new version of which model configuration.
 - Three new capabilities `tool/laaudit:viewpagecontent`, `tool/laaudit:downloadevidence` and `tool/laaudit:createmodelversion`, as well as a new role `auditor` (See [Security](Security)) (in `/db/`).
 - The capability to serve files (in `lib.php`).
