@@ -22,6 +22,8 @@ The model configuration saves a loose reference to the Moodle model and copies i
 #### Model version
 The `model version` is one possible model that is created from a [model configuration](#model-configuration). One can create multiple model versions of the same configuration and each time, the trained model will be a bit different, due to the random selection of training data from the overall data and the nature of machine learning. The model version i.a. stores the relative test set size (by default `0.2`, like for the Moodle models), the included context IDs (or null if all contexts are in the scope), and whether an error occurred when creating the model version.
 
+The model version creation is triggered through the [secured](Security) endpoint `/admin/tool/laaudit/modelversion.php?configid=<configid>`. After accessing the endpoint, one is redirected to the new version on the index page.
+
 The model version creation is split into multiple steps, which each add a piece of [evidence](#evidence) for the concerned model version. The process makes use of object-oriented programming: The evidence types inherit directly or indirectly from an abstract class `evidence` and each implement the methods `collect(array $options)` and `store()`. So, for each step in the model version creation, an options array is constructed, then the `collect(array $options)` method of the evidence is triggered, then there might be some post-processing for anonymization, before finally calling the evidence's `store()` method. The `collect($options)` and `store()` methods are described below under "evidence". 
 
 The model version creation follows the following steps, after each of which the evidence is stored. 
@@ -31,7 +33,7 @@ The model version creation follows the following steps, after each of which the 
 4. Fourth, `predict()` triggers the generation of predictions of the trained Logistic Regression model for the test dataset.
 5. The final step is the collection of data related to the dataset gathered in step #1 using the method `gather_related_data(bool $anonymous = true)`. First is analyzed which tables relate to the main table, recursively (see a more detailed [explanation](Evidence#related_data)). Then for each of these tables the relevant data is collected. If necessary, ID-maps are created for each table and each table is [anonymized](Privacy).
 
-The model version creation is triggered through the [secured](Security) endpoint `/admin/tool/laaudit/modelversion.php?configid=<configid>`. After accessing the endpoint, one is redirected to the new version on the index page.
+Upon finishing the model version, an [event](https://docs.moodle.org/dev/Events_API) `model_version_created` (in the `event` folder) logs who created a new version of which model configuration.
 
 #### Immutability
 The model configuration is immutable, and so is the model version once it is trained. If a Moodle model is updated, a new model configuration is added with properties copied from the updated Moodle model. If a Moodle model is deleted, the model configuration continues to exist. Model versions are not affected by Moodle model updates or deletions. This is to ensure reproducible and trustworthy audits.
@@ -50,8 +52,6 @@ Additionally, the following features are implemented and can be found in LaLA's 
 - Mustache [templates](https://moodledev.io/docs/guides/templates) (in the `templates` folder) and output [renderers](https://moodledev.io/docs/guides/templates#rendering-in-php) (in the `output` folder).
 - A plugin page (`index.php`) that sets some page properties and loads the root renderer. All available model configurations, versions and evidence are available on this page.
 - The addition of the link to the plugin page to the admin menu under `analytics` (in `settings.php`) and for auditors on the front page (in `lib.php`).
-- 
-- An [event](https://docs.moodle.org/dev/Events_API) `model_version_created` (in the `event` folder) that logs who created a new version of which model configuration.
 - Three new capabilities `tool/laaudit:viewpagecontent`, `tool/laaudit:downloadevidence` and `tool/laaudit:createmodelversion`, as well as a new role `auditor` (See [Security](Security)) (in `/db/`).
 - The capability to serve files (in `lib.php`).
 - [Translatable strings](https://docs.moodle.org/402/en/Translating_plugins) (in `/lang/en/`).
