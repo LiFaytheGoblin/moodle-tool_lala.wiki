@@ -56,6 +56,8 @@ The evidence collection (`collect(array $options)`) and the validation of the `$
 #### Dataset
 The dataset requires $options to contain an array of context IDs (can be empty) (`contexts`), an `analyser` (type `core_analytics\local\analyser\base`) and the id of the original Moodle model (`modelid`). 
 
+The `collect(array $options)` uses the [analyzer](https://moodledev.io/docs/apis/subsystems/analytics#analyser) to retrieve all analysables, e.g. student enrolments and analyze them, calculating indicator and target values. 
+
 #### Training dataset
 
 #### Test dataset
