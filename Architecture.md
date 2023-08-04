@@ -2,7 +2,14 @@
 "Let(')s audit Learning Analytics" (LaLA) consists mainly of the following classes: 
 
 [![laaudit classes](https://github.com/LiFaytheGoblin/moodle-tool_laaudit/assets/5471273/53a81055-fba5-44a4-9d6b-1cdd2d8a97bf)](https://github.com/LiFaytheGoblin/moodle-tool_laaudit/assets/5471273/53a81055-fba5-44a4-9d6b-1cdd2d8a97bf)
+
 _LaLA class diagram exported from PHPStorm_
+
+LaLA creates the following tables in the Moodle database:
+
+[![laaudit database tables](https://github.com/LiFaytheGoblin/moodle-tool_laaudit/assets/5471273/3e906d44-17c6-4129-80f3-f4fdbcbeb60f)](https://github.com/LiFaytheGoblin/moodle-tool_laaudit/assets/5471273/3e906d44-17c6-4129-80f3-f4fdbcbeb60f)
+
+_LaLA database diagram exported from PHPStorm and edited with Miro to show relationships_
 
 These components, their relationships, and how they interact with the Moodle Learning Analytics (LA) system are described in the following.
 
