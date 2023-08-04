@@ -56,13 +56,17 @@ The evidence collection (`collect(array $options)`) and the validation of the `$
 #### Dataset
 The dataset requires $options to contain an array of context IDs (can be empty) (`contexts`), an `analyser` (type `core_analytics\local\analyser\base`) and the id of the original Moodle model (`modelid`). 
 
-The `collect(array $options)` uses the [analyzer](https://moodledev.io/docs/apis/subsystems/analytics#analyser) to retrieve all analysables, e.g. student enrolments and analyze them, calculating indicator and target values. 
+The `collect(array $options)` method uses the [analyzer](https://moodledev.io/docs/apis/subsystems/analytics#analyser) to retrieve all analysables, e.g. student enrolments and analyze them, calculating indicator and target values. 
 
-#### Training dataset
+#### Training dataset and test dataset
+The training and test datasets require $options to contain a data array (needs to contain at least one item) (`data`) and the `testsize` (`]0.0, 1.0[`).
 
-#### Test dataset
+The `collect(array $options)` method uses the dataset helper to extract only the rows from the input dataset. The first part of the rows (the size of the part depends on the `testsize`) is collected as test data, the other part is collected as the training data. The dataset helper re-creates the fitting dataset structure so that the data can be used as input for the model.
 
 #### Predictions dataset
+The predictions dataset requires $options to contain a `model` and a data set (`data`, can not be null or empty) as model input. 
+
+The `collect(array $options)` method uses the dataset helper to extract only the rows from the input dataset, and to separate the rows into x values (the indicator values) and y values (the target values). The x values are then input into the model to retrieve predictions. Finally, the dataset helper is used to merge the header, sample IDs, target values and predictions into one dataset.
 
 #### Related data
 
