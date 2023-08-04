@@ -10,7 +10,7 @@ The different types of evidence are described in the following.
 ### dataset
 The dataset lists all the [pseudonymized](Privacy) [sample](https://moodledev.io/docs/apis/subsystems/analytics#samples) ids, feature ("[indicator](https://docs.moodle.org/401/en/Learning_analytics_indicators)") values, and truth ("[target](https://docs.moodle.org/401/en/Learning_analytics_targets)") values of the samples collected on the Moodle instance for training the model. It is the data that a Moodle Learning Analytics model expects as input for training. The data is provided as a CSV file with a header row.
 
-💡 The pseudonymized sample id consists of two parts separated by a dash, which aligns with the format that Moodle uses internally. The first part is the id of the analyzed entity, e.g. a user enrolment id. The second part is the [analysis interval](https://docs.moodle.org/401/en/Using_analytics#Analysis_intervals), e.g. when the model is trained with the analysis interval type "quarterly", a `0` would signify that this sample is calculated from the data in the first quarter of a course.
+💡 The pseudonymized sample ID consists of two parts separated by a dash, which aligns with the format that Moodle uses internally. The first part is the ID of the analyzed entity, e.g. a user enrolment ID. The second part is the [analysis interval](https://docs.moodle.org/401/en/Using_analytics#Analysis_intervals), e.g. when the model is trained with the analysis interval type "quarterly", a `0` would signify that this sample is calculated from the data in the first quarter of a course.
 
 [![dataset evidence](https://github.com/LiFaytheGoblin/moodle-tool_laaudit/assets/5471273/fcf0d532-cbe8-4091-809c-5b491bfc2c40)](https://github.com/LiFaytheGoblin/moodle-tool_laaudit/assets/5471273/fcf0d532-cbe8-4091-809c-5b491bfc2c40)
 
@@ -47,7 +47,7 @@ Related data contains anonymized data collected from the Moodle instance that is
 
 💡 For example, if the analyzed entities are user enrolments, data in tables referenced in the user enrolments table is collected (`user_enrolments` references `user` and `enrol`). However, due to the recursive collection of related data, not only data from those two is returned, but also from all tables referenced by them (`enrol` references `course` and `role`). If `role` or `course` referenced any other tables, those would be returned as well, and so on. 
 
-For each referenced table, only those rows are returned that are relevant, that is where the id is referenced by the "previous" table. 
+For each referenced table, only those rows are returned that are relevant, that is where the ID is referenced by the "previous" table. 
 
 💡 For example, if `enrol` references only one type of role, only the row for that type of role is returned in the related data evidence for the `role` table.
 
