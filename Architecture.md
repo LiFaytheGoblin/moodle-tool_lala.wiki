@@ -63,10 +63,15 @@ The training and test datasets require $options to contain a data array (needs t
 
 The `collect(array $options)` method uses the dataset helper to extract only the rows from the input dataset. The first part of the rows (the size of the part depends on the `testsize`) is collected as test data, the other part is collected as the training data. The dataset helper re-creates the fitting dataset structure so that the data can be used as input for the model.
 
-#### Predictions dataset
-The predictions dataset requires $options to contain a `model` and a data set (`data`, can not be null or empty) as model input. 
+#### Model
+The model requires $options to contain a `predictor` (type `core_analytics\predictor`) and `data` (can not be empty).
 
-The `collect(array $options)` method uses the dataset helper to extract only the rows from the input dataset, and to separate the rows into x values (the indicator values) and y values (the target values). The x values are then input into the model to retrieve predictions. Finally, the dataset helper is used to merge the header, sample IDs, target values and predictions into one dataset.
+The `collect(array $options)` method uses the dataset helper to extract the rows from the input datasetand to separate the rows into x values (the indicator values) and y values (the target values). The amount of necessary iterations is retrieved from the predictor and used to create a new, untrained Logistic Regression model. This is then trained with the x and y values.
+
+#### Predictions dataset
+The predictions dataset requires $options to contain a `model` (type `Phpml\Classification\Linear\LogisticRegression`) and a data set (`data`, can not be null or empty) as model input. 
+
+The `collect(array $options)` method uses the dataset helper to extract only the rows from the input dataset and to separate x and y values from the rows. The x values are then input into the model to retrieve predictions. Finally, the dataset helper is used to merge the header, sample IDs, target values and predictions into one dataset.
 
 #### Related data
 
