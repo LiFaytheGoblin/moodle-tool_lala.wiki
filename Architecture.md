@@ -1,13 +1,13 @@
 ## Main components
 "Let(')s audit Learning Analytics" (LaLA) consists mainly of the following classes: 
 
-[![laaudit classes](https://github.com/LiFaytheGoblin/moodle-tool_laaudit/assets/5471273/53a81055-fba5-44a4-9d6b-1cdd2d8a97bf)](https://github.com/LiFaytheGoblin/moodle-tool_laaudit/assets/5471273/53a81055-fba5-44a4-9d6b-1cdd2d8a97bf)
+[![lala classes](https://github.com/LiFaytheGoblin/moodle-tool_laaudit/assets/5471273/53a81055-fba5-44a4-9d6b-1cdd2d8a97bf)](https://github.com/LiFaytheGoblin/moodle-tool_laaudit/assets/5471273/53a81055-fba5-44a4-9d6b-1cdd2d8a97bf)
 
 _LaLA class diagram exported from PHPStorm_
 
 LaLA creates the following tables in the Moodle database:
 
-[![laaudit database tables](https://github.com/LiFaytheGoblin/moodle-tool_laaudit/assets/5471273/689db56d-8152-42ec-8b1f-3240945f89bd)](https://github.com/LiFaytheGoblin/moodle-tool_laaudit/assets/5471273/689db56d-8152-42ec-8b1f-3240945f89bd)
+[![lala database tables](https://github.com/LiFaytheGoblin/moodle-tool_laaudit/assets/5471273/689db56d-8152-42ec-8b1f-3240945f89bd)](https://github.com/LiFaytheGoblin/moodle-tool_laaudit/assets/5471273/689db56d-8152-42ec-8b1f-3240945f89bd)
 
 _LaLA database diagram exported from PHPStorm and edited with Miro to show relationships_
 
@@ -30,7 +30,7 @@ The model configuration saves a loose reference to the Moodle model and copies i
 #### Model version
 The `model version` is one possible model that is created from a [model configuration](#model-configuration). One can create multiple model versions of the same configuration and each time, the trained model will be a bit different, due to the random selection of training data from the overall data and the nature of machine learning. The model version i.a. stores the relative test set size (by default `0.2`, like for the Moodle models), the included context IDs (or null if all contexts are in the scope), and whether an error occurred when creating the model version.
 
-The model version creation is triggered through the [secured](Security) endpoint `/admin/tool/laaudit/modelversion.php?configid=<configid>`. After accessing the endpoint, one is redirected to the new version on the index page.
+The model version creation is triggered through the [secured](Security) endpoint `/admin/tool/lala/modelversion.php?configid=<configid>`. After accessing the endpoint, one is redirected to the new version on the index page.
 
 The model version creation is split into multiple steps, which each add a piece of [evidence](#evidence) for the concerned model version.The process makes use of object-oriented programming: The evidence types inherit directly or indirectly from an abstract class `evidence` and each implement the methods `collect(array $options)` and `store()`. So, for each step in the model version creation, an options array is constructed, then the `collect(array $options)` method of the evidence is triggered, then there might be some post-processing for anonymization, before finally calling the evidence's `store()` method. The `collect($options)` and `store()` methods are described below under "evidence". In the model version object, the evidence is stored in a multi-dimensional indexed array (`evidence[$evidencetype][$evidenceID]`). 
 
@@ -91,7 +91,7 @@ In the method `pseudonomize(array $data, array $idmaps, string $type)`, the anon
 The `idmap` class can be used to create ID maps that contain a list of original ids and a list of pseudonyms. The index determines which original ID maps to which pseudonym. Apart from some getters, the `idmap` class has the following features. Firstly, given a list of original ids, it can create a list of pseudonyms. This is done by first shuffling the original ids, then creating an array containing the range of numbers between 100 and `100 * factor * amount_of_original_ids`. 100 has been chosen as the offset, so that each pseudonym has at least three digits. The `factor` is a random number between three and ten and has been added for more randomness. The so created array of numbers is then shuffled and the first part of it (the size of the list of original IDs`) is taken and shuffled again. Additionally, the ID map can also be printed (`__toString()`) and the amount of ID pairs counted (`count()`).
 
 ## Security components
-To ensure [security](Security), three new capabilities `tool/laaudit:viewpagecontent`, `tool/laaudit:downloadevidence` and `tool/laaudit:createmodelversion` are defined in `\db\access.php`. In `\db\install.php`, a new role `auditor` is added and assigned the new capabilities. The plugin page (`index.php`) can only be accessed by users who are logged in and who have the capability `tool/laaudit:viewpagecontent`. Evidence files can only be downloaded by users who are logged in and who have the capability `tool/laaudit:downloadevidence` (`lib.php`). A new model version can only be created by users who are logged in, who provide a session key and who have the capability `tool/laaudit:createmodelversion` (`modelversion.php`).
+To ensure [security](Security), three new capabilities `tool/lala:viewpagecontent`, `tool/lala:downloadevidence` and `tool/lala:createmodelversion` are defined in `\db\access.php`. In `\db\install.php`, a new role `auditor` is added and assigned the new capabilities. The plugin page (`index.php`) can only be accessed by users who are logged in and who have the capability `tool/lala:viewpagecontent`. Evidence files can only be downloaded by users who are logged in and who have the capability `tool/lala:downloadevidence` (`lib.php`). A new model version can only be created by users who are logged in, who provide a session key and who have the capability `tool/lala:createmodelversion` (`modelversion.php`).
 
 ## Other components
 Additionally, the following features are implemented and can be found in LaLA's source code:
