@@ -74,6 +74,9 @@ The predictions dataset requires $options to contain a `model` (type `Phpml\Clas
 The `collect(array $options)` method uses the dataset helper to extract only the rows from the input dataset and to separate x and y values from the rows. The x values are then input into the model to retrieve predictions. Finally, the dataset helper is used to merge the header, sample IDs, target values and predictions into one dataset.
 
 #### Related data
+The related data evidence requires $options to contain a `tablename` and an array of `ids` for which data from the selected table should be retrieved.
+
+The `collect(array $options)` method uses the database helper to get all columns in the selected table and subtracts the columns to be ignored from this list. Then it retrieves the data in the remaining columns for the relevant ids from the selected table.
 
 ### Privacy components
 
