@@ -19,7 +19,7 @@ we hope to reach more learners and maximize the potential benefits of these mode
 - [Privacy](Privacy): What measures have been taken to anonymize data and protect students' privacy?
 - [Security](Security): What measures have been taken to secure access to the LaLA?
 - [Architecture](Architecture): What is the architecture of this plugin, and how does it integrate with Moodle Learning Analytics?
-- [GitHub Issues](https://github.com/LiFaytheGoblin/moodle-tool_laaudit/issues): What are issues and limitations of the current release and where is the development of this plugin headed?
+- [GitHub Issues](https://github.com/LiFaytheGoblin/moodle-tool_lala/issues): What are issues and limitations of the current release and where is the development of this plugin headed?
 
 ***
 
