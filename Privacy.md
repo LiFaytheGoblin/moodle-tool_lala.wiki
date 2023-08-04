@@ -14,3 +14,5 @@ The following measures have been taken to anonymize the data _before_ storing it
 * The rows of the dataset and related data evidence are shuffled so that the order does not hint at the identity.
 
 🛠️ In order to more reliably determine columns that contain identifying information while reducing the loss of potentially valuable and actually harmless information, a future version of LaLA will feature more sophisticated anonymization algorithms such as [ℓ-diversity](https://en.wikipedia.org/wiki/L-diversity).
+
+The implementation of these features is described in more detail at [Architecture](Architecture#privacy-components).
