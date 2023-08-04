@@ -5,7 +5,7 @@ This relates directly to reason three: If the plugin would store personal inform
 Finally, evidence that contains identifying information could not be shared freely, hindering the transparency of an audit. 
 
 The following measures have been taken to anonymize the data _before_ storing it as files on the Moodle server and returning these to the auditor:
-* All ids in all the evidence are pseudonymized. The internal objects that map the original ids to their pseudonyms are not persisted after the model version creation finishes. When pseudonymizing, care is taken that the range of pseudonyms and order of original id to pseudonym mappings do not hint at the identity.
+* All ids in all the evidence are pseudonymized. The internal objects that map the original ids to their pseudonyms are not persisted after the model version creation finishes. When pseudonymizing, care is taken that the range of pseudonyms and order of original ID to pseudonym mappings do not hint at the identity.
 * The dataset evidence collection requires at least three entities if the audited model is one that is marked as processing user data.
 * Critical columns that directly contain identifying information or other information that should not be shared are filtered out (`username`, `firstname`, `lastname`, `middlename`, `firstnamephonetic`, `lastnamephonetic`, `alternatename`, `email`, `phone1`, `phone2`, `address`, `ip`, `lastip`, `secret`, `password`, `moodlenetprofile`, `imagealt`, `picture`).
 * [Text type](https://docs.moodle.org/dev/XMLDB_column_types) columns are filtered out since they could contain text which could contain identifying information.
