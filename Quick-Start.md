@@ -24,7 +24,7 @@ LaLA is an admin tool that concerns Learning Analytics. You find the link to the
 
 If you have only the "auditor" role, you find the link on the front page. 
 
-💡 You can also reach the plugin page by appending the following path to your base URL: `/admin/tool/laaudit/`.
+💡 You can also reach the plugin page by appending the following path to your base URL: `/admin/tool/lala/`.
 
 The plugin page lists all model configurations provided by the Learning Analytics system, including those configurations that have been deleted or overwritten since the installation and first access to the plugin page.
 
