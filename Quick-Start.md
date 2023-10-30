@@ -10,7 +10,7 @@ To use LaLA to conduct an audit, you can follow these auditing steps, which are 
 
 ### Prerequisites
 #### With the Quick Start Script
-You can use [this bash script](https://gitlab.com/iug-research/moodle-learning-analytics/lala-quickstart) to quickly get a local Moodle instance with LaLA and sample data running. 
+You can use [this bash script](https://gitlab.com/iug-research/moodle-learning-analytics/lala-quickstart) to quickly get a Moodle test instance with LaLA and sample data running. 
 
 You need:
 * Linux or MacOS
