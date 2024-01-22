@@ -19,7 +19,7 @@ You need:
 * Git
 
 #### Without the Quick Start Script
-- Set up or have admin access to a Moodle server. You could, for example, use [this Docker configuration](https://github.com/moodlehq/moodle-docker) to quickly set up a local Moodle server.
+- Set up or have admin access to a Moodle server. You could, for example, use [this Docker configuration](https://github.com/moodlehq/moodle-docker) to quickly set up a local Moodle server. Make sure that a Cron job executes [adhoc tasks](https://moodledev.io/docs/apis/subsystems/task/adhoc) regularly.
 - Install LaLA as described in the [README](https://github.com/LiFaytheGoblin/moodle-tool_lala#lala-lets-audit-learning-analytics).  
 - Have a Learning Analytics model configured. Per default, Moodle already contains a model configuration for a [dropout prediction model](https://docs.moodle.org/402/en/Students_at_risk_of_dropping_out). You can also [configure additional models](https://docs.moodle.org/402/en/Using_analytics).
 - Have some data in your Moodle database that can be used for auditing.  
@@ -41,7 +41,7 @@ The plugin page lists all model configurations provided by the Learning Analytic
 ### Creating a new model version
 A model configuration itself is just that - the configuration. It is not a trained model and can not make any predictions. Creating a new model version of the configuration with LaLA automates all steps needed to gather the necessary evidence: Gathering data from the Moodle server, calculating ground truth ("targets") and features ("indicators"), creating a training and test split, training a model, getting predictions for the test split and collecting data related to the training and testing data (e.g. user data).
 
-To create a new model version, hit "create new version" on the model configuration you want to audit. Creating the version might take some time. Wait until the creation is finished.
+To create a new model version, hit "create new version" on the model configuration you want to audit. You can chose to create a new version with the standard settings for data collection from the model configuration or select the manual creation process where you can adjust the selected contexts or upload own model input data. Creating the version might take some time and runs in the background.
 
 💡 When the model version creation finishes, the version creation is logged as an event in the log store used by your Moodle instance.
 
