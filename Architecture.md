@@ -8,7 +8,7 @@ _LaLA class diagram exported from PHPStorm_
 
 LaLA creates the following tables in the Moodle database:
 
-[![lala database tables](https://github.com/LiFaytheGoblin/moodle-tool_laaudit/assets/5471273/e2113b4d-95e1-489a-ba7c-2bdce64c847c)](https://github.com/LiFaytheGoblin/moodle-tool_laaudit/assets/5471273/e2113b4d-95e1-489a-ba7c-2bdce64c847c)
+[![lala database tables](https://github.com/LiFaytheGoblin/moodle-tool_lala/assets/5471273/2b0a33ba-6695-423f-9b7d-8fe1dc880cdd)](https://github.com/LiFaytheGoblin/moodle-tool_lala/assets/5471273/2b0a33ba-6695-423f-9b7d-8fe1dc880cdd)
 
 _LaLA database diagram exported from PHPStorm and edited with Miro to show relationships_
 
