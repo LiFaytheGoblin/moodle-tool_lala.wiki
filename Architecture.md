@@ -6,6 +6,8 @@
 
 _LaLA class diagram exported from PHPStorm_
 
+Additionally, there are helper classes as well as classes that implement Moodle functionality such as events, privacy providers and output renderers.
+
 LaLA creates the following tables in the Moodle database:
 
 [![lala database tables](https://github.com/LiFaytheGoblin/moodle-tool_lala/assets/5471273/2b0a33ba-6695-423f-9b7d-8fe1dc880cdd)](https://github.com/LiFaytheGoblin/moodle-tool_lala/assets/5471273/2b0a33ba-6695-423f-9b7d-8fe1dc880cdd)
@@ -18,13 +20,11 @@ These components, their relationships, and how they interact with the Moodle Lea
 The original Moodle model (see the [Moodle LA API diagram](https://moodledev.io/docs/apis/subsystems/analytics#api-classes-diagram)) is re-interpreted by LaLA in two parts: The [model configuration](#model-configuration) (class `model_configuration`) and the [model versions](#model-version) that can be produced with this configuration (class `model_version`). 
 
 #### Model configuration
-Upon first access to the plugin page, for each existing Moodle model a LaLA model configuration is automatically created and stored in the database. The logic of creating model configurations is currently handled by the `model_configurations` class.
+Upon first access to the plugin page, for each existing Moodle model a LaLA model configuration is automatically created and stored in the database. The logic of creating model configurations is currently handled by the `model_configuration_helper class.
 
 ⚠️ LaLA ignores [static models](https://moodledev.io/docs/apis/subsystems/analytics#static-models) that do not use machine learning.
 
-The model configuration saves a loose reference to the Moodle model and copies its properties and settings: [target](https://moodledev.io/docs/apis/subsystems/analytics#target), [predictions processor](https://moodledev.io/docs/apis/subsystems/analytics#machine-learning-backends), [analysis interval type](https://moodledev.io/docs/apis/subsystems/analytics#analysis-intervals) and [indicators](https://moodledev.io/docs/apis/subsystems/analytics#indicator). If some properties are not set for the Moodle model, meaningful defaults are chosen. The currently set [context](https://docs.moodle.org/402/en/Context) IDs that limit the scope of the Moodle model are stored as the default context IDs in the model configuration.
-
-🛠️ In a future version of LaLA, one will be able to set the scope by context ID for a model version when creating it. This is to help selecting which data from the Moodle instance to use as training and testing data.
+The model configuration saves a loose reference to the Moodle model and copies its properties and settings: [target](https://moodledev.io/docs/apis/subsystems/analytics#target), [predictions processor](https://moodledev.io/docs/apis/subsystems/analytics#machine-learning-backends), [analysis interval type](https://moodledev.io/docs/apis/subsystems/analytics#analysis-intervals) and [indicators](https://moodledev.io/docs/apis/subsystems/analytics#indicator). If some properties are not set for the Moodle model, meaningful defaults are chosen. The currently set [context](https://docs.moodle.org/402/en/Context) IDs that limit the scope of the Moodle model are stored as the default context IDs in the model configuration. One can change the scope by context ID for a model version when creating it manually. This is to help selecting which data from the Moodle instance to use as training and testing data.
 
 🛠️ LaLA will currently always train a Logistic Regression model, no matter which predictions processor is configured to be used. In a future version, LaLA will be able to used different predictions processors.
 
@@ -80,7 +80,7 @@ The related data evidence requires $options to contain a `tablename` and an arra
 The `collect(array $options)` method uses the database helper to get all columns in the selected table and subtracts the columns to be ignored from this list. Then it retrieves the data in the remaining columns for the relevant ids from the selected table.
 
 ### Privacy components
-To ensure [privacy](Privacy), anonymized evidence types (`dataset_anonymized`, `related_data_anonymized`) have been implemented, as well as the `idmap` class. Both anonymized evidence types inherit from their corresponding un-anonymized evidence types (`dataset` and `related_data`). They each implement a method to pseudonomize collected data and a method to generate an `idmap` from the IDs occurring in the respective evidence data (`create_idmap(array $dataset)`). They also overwrite the `collect(array $options)` method from their parents.
+To ensure [privacy](Privacy), anonymized evidence types (`dataset_anonymized`, `related_data_anonymized`) have been implemented, as well as the `idmap` class. Both anonymized evidence types inherit from their corresponding un-anonymized evidence types (`dataset` and `related_data`). They each implement a method to pseudonomize collected data.
 
 #### Anonymized dataset
 In the method `pseudonomize(array $data, idmap $idmap)`, the anonymized dataset pseudonomizes the IDs in the collected data by replacing each original sample ID with the pseudonymized sample ID and shuffling the data so that the order does not hint at the identity. The anonymized dataset's `collect(array $options)` method first calls the parent's `collect(array $options)` method and then verifies that, if the analyzer processes user data, at least three distinct sample IDs are found in the collected data.
@@ -92,7 +92,7 @@ In the method `pseudonomize(array $data, array $idmaps, string $type)`, the anon
 The `idmap` class can be used to create ID maps that contain a list of original ids and a list of pseudonyms. The index determines which original ID maps to which pseudonym. Apart from some getters, the `idmap` class has the following features. Firstly, given a list of original ids, it can create a list of pseudonyms. This is done by first shuffling the original ids, then creating an array containing the range of numbers between 100 and `100 * factor * amount_of_original_ids`. 100 has been chosen as the offset, so that each pseudonym has at least three digits. The `factor` is a random number between three and ten and has been added for more randomness. The so created array of numbers is then shuffled and the first part of it (the size of the list of original IDs`) is taken and shuffled again. Additionally, the ID map can also be printed (`__toString()`) and the amount of ID pairs counted (`count()`).
 
 ## Security components
-To ensure [security](Security), three new capabilities `tool/lala:viewpagecontent`, `tool/lala:downloadevidence` and `tool/lala:createmodelversion` are defined in `\db\access.php`. In `\db\install.php`, a new role `auditor` is added and assigned the new capabilities. The plugin page (`index.php`) can only be accessed by users who are logged in and who have the capability `tool/lala:viewpagecontent`. Evidence files can only be downloaded by users who are logged in and who have the capability `tool/lala:downloadevidence` (`lib.php`). A new model version can only be created by users who are logged in, who provide a session key and who have the capability `tool/lala:createmodelversion` (`modelversion.php`).
+To ensure [security](Security), three capabilities `tool/lala:viewpagecontent`, `tool/lala:downloadevidence` and `tool/lala:createmodelversion` are defined in `\db\access.php`. In `\db\install.php`, a new role `auditor` is added and assigned the new capabilities. The plugin page (`index.php`) can only be accessed by users who are logged in and who have the capability `tool/lala:viewpagecontent`. Evidence files can only be downloaded by users who are logged in and who have the capability `tool/lala:downloadevidence` (`lib.php`). A new model version can only be created by users who are logged in, who provide a session key and who have the capability `tool/lala:createmodelversion` (`modelversion.php`).
 
 ## Other components
 Additionally, the following features are implemented and can be found in LaLA's source code:
