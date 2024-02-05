@@ -1,4 +1,4 @@
-"Let(')s audit Learning Analytics" (LaLA) is a [Moodle](https://moodle.org/) plugin to enable administrators and auditors of Moodle Learning Analytics 
+"Let's audit Learning Analytics" (LaLA) is a [Moodle](https://moodle.org/) plugin to enable administrators and auditors of Moodle Learning Analytics 
 models to retrieve evidence for their audit, like the sample data collected on the Moodle instance, the calculated features 
 and predictions made by the model.
 
