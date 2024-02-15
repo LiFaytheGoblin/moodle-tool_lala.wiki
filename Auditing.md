@@ -10,6 +10,8 @@ The second step in the audit of a Learning Analytics system is to gather the nec
 
 The third step is to validate the evidence with respect to the claims<sup name="text1">[1](#footnote1)</sup>. This allows auditors to conclude whether a claim is fulfilled by the Learning Analytics system or not. For example, for claim #3 one would compare the quality of the system's results for the different groups, e.g. whether the predictions made about a student's success are equally accurate for both minority and majority groups<sup name="text3">[3](#footnote3)</sup>.
 
+An example analysis of faked evidence is provided at [moodle-tool_lala-example-evidence-analysis (Repository)](https://github.com/LiFaytheGoblin/moodle-tool_lala-example-evidence-analysis).
+
 ## How can LaLA help with conducting an audit?
 The Moodle plugin "Let(')s audit Learning Analytics" (LaLA)  is useful when you want to verify claims of a Moodle Learning Analytics model that require you to validate the following types of [evidence](Evidence):
 * data the model was trained on
