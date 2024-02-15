@@ -20,7 +20,7 @@ The Moodle plugin "Let(')s audit Learning Analytics" (LaLA)  is useful when you 
 Moodle by default does not provide this evidence to administrators of the Learning Analytics system. 
 With LaLA, you can train Moodle Learning Analytics models, have them create predictions, and collect all the evidence you need to validate your claims.
 
-An example analysis of faked predictions is provided at [moodle-tool_lala-example-evidence-analysis (Repository)](https://github.com/LiFaytheGoblin/moodle-tool_lala-example-evidence-analysis).
+An example analysis of faked predictions and moodle data is provided at [moodle-tool_lala-example-evidence-analysis (Repository)](https://github.com/LiFaytheGoblin/moodle-tool_lala-example-evidence-analysis).
 
 ***
 
